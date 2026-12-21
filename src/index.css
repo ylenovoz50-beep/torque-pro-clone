@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #080b10;
+  --bg-panel: #101620;
+  --bg-card: #151d2b;
+  --border-color: #243146;
+  --accent: #00d4ff;
+  --accent-2: #3b82f6;
+  --text-primary: #e5ecf6;
+  --text-muted: #8ca0b8;
+}
+
+[data-theme='cobalt'] {
+  --bg-primary: #060d1f;
+  --bg-panel: #0b1633;
+  --bg-card: #11224a;
+  --border-color: #24407d;
+  --accent: #38bdf8;
+  --accent-2: #60a5fa;
+}
+
+[data-theme='carbon'] {
+  --bg-primary: #0a0a0c;
+  --bg-panel: #141418;
+  --bg-card: #1b1b21;
+  --border-color: #2f2f38;
+  --accent: #f43f5e;
+  --accent-2: #f97316;
+}
+
+[data-theme='amber_night'] {
+  --bg-primary: #0d0905;
+  --bg-panel: #1a120a;
+  --bg-card: #24190e;
+  --border-color: #4a331d;
+  --accent: #f59e0b;
+  --accent-2: #fb923c;
+}
+
+[data-theme='hud_green'] {
+  --bg-primary: #020805;
+  --bg-panel: #05140c;
+  --bg-card: #092114;
+  --border-color: #164e30;
+  --accent: #10b981;
+  --accent-2: #34d399;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* HUD vertical mirror mode for windshield projection */
+.hud-mirrored {
+  transform: scaleY(-1);
+  filter: drop-shadow(0 0 12px rgba(16, 185, 129, 0.45));
+}
+
+.gauge-card {
+  background: linear-gradient(160deg, var(--bg-card) 0%, var(--bg-panel) 100%);
+  border: 1px solid var(--border-color);
+  border-radius: 1rem;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.38);
+}
+
+.gauge-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border-color));
+}
+
+.torque-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  transition: all 0.15s ease;
+}
+
+.torque-btn:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg-card));
+}
+
+.torque-btn-primary {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  color: #041019;
+  font-weight: 700;
+  box-shadow: 0 4px 18px color-mix(in srgb, var(--accent) 32%, transparent);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom slim scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 9999px;
+}
